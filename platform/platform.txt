@@ -1,0 +1,7 @@
+name=Unknow Robot
+version=1.0.0
+
+# package.py appends Arduino-Pico's build and upload recipes.
+# The installed Pico platform already provides UF2 device discovery.
+pluggable_discovery.required.0=builtin:serial-discovery
+pluggable_monitor.required.serial=builtin:serial-monitor

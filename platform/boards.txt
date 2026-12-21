@@ -1,0 +1,64 @@
+# Space-RP, based on the Arduino-Pico 6.5.0 Pico 2 build configuration.
+# The architecture ID rp2040 is shared by both chip families.
+menu.flash=Flash Size
+menu.freq=CPU Speed
+menu.uploadmethod=Upload Method
+
+space_rp.name=Space-RP
+space_rp.build.board=UNKNOW_ROBOT_SPACE_RP
+space_rp.build.core=rp2040
+space_rp.build.variant=space_rp
+space_rp.build.variantdefines="-I{runtime.platform.path}/variants"
+space_rp.build.chip=rp2350
+space_rp.build.mcu=cortex-m33
+space_rp.build.toolchain=arm-none-eabi
+space_rp.build.toolchainpkg=pqt-gcc
+space_rp.build.toolchainopts=-mcpu=cortex-m33 -mthumb -march=armv8-m.main+fp+dsp -mfloat-abi=softfp -mcmse
+space_rp.build.uf2family=--family rp2350-arm-s --abs-block
+space_rp.build.ldscript=memmap_default.ld
+space_rp.build.boot2=none
+space_rp.build.ram_length=512k
+space_rp.build.psram_length=0x000000
+space_rp.build.led=
+space_rp.build.debug_level=
+space_rp.build.debug_port=
+space_rp.upload.maximum_data_size=524288
+space_rp.upload.erase_cmd=
+space_rp.serial.disableDTR=false
+space_rp.serial.disableRTS=false
+
+# Development only. Use Arduino-Pico's Generic RP2350 IDs without claiming
+# every board with the same IDs as a Space-RP in serial discovery.
+space_rp.build.usbvid=-DUSBD_VID=0x2e8a
+space_rp.build.usbpid=-DUSBD_PID=0xf00f
+space_rp.build.usbpwr=-DUSBD_MAX_POWER_MA=2
+space_rp.build.usb_manufacturer="Unknow Robot"
+space_rp.build.usb_product="Space-RP"
+
+# W25Q32JV, 4 MiB. Arduino-Pico reserves the last 8 KiB on RP2350.
+space_rp.build.flash_total=4194304
+space_rp.build.eeprom_start=272621568
+space_rp.build.fs_end=272621568
+space_rp.menu.flash.none=4 MB (no filesystem)
+space_rp.menu.flash.none.build.fs_start=272621568
+space_rp.menu.flash.none.build.flash_length=4186112
+space_rp.menu.flash.none.upload.maximum_size=4186112
+space_rp.menu.flash.fs1m=4 MB (1 MB LittleFS)
+space_rp.menu.flash.fs1m.build.fs_start=271572992
+space_rp.menu.flash.fs1m.build.flash_length=3137536
+space_rp.menu.flash.fs1m.upload.maximum_size=3137536
+
+space_rp.menu.freq.150=150 MHz
+space_rp.menu.freq.150.build.f_cpu=150000000L
+space_rp.menu.freq.125=125 MHz
+space_rp.menu.freq.125.build.f_cpu=125000000L
+
+space_rp.menu.uploadmethod.default=Default (UF2)
+space_rp.menu.uploadmethod.default.upload.tool=uf2conv
+space_rp.menu.uploadmethod.default.upload.tool.default=uf2conv
+space_rp.menu.uploadmethod.default.upload.wait_for_upload_port=true
+space_rp.menu.uploadmethod.picotool=Picotool
+space_rp.menu.uploadmethod.picotool.upload.tool=picotool
+space_rp.menu.uploadmethod.picotool.upload.tool.default=picotool
+space_rp.menu.uploadmethod.picotool.upload.wait_for_upload_port=false
+space_rp.menu.uploadmethod.picotool.build.picodebugflags=-DENABLE_PICOTOOL_USB
