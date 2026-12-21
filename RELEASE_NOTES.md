@@ -16,7 +16,7 @@ https://github.com/unknowrobot/Unknow-Robot-Core/releases/latest/download/packag
 https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
 ```
 
-ติดตั้ง Arduino-Pico 6.5.0 ของ Earle Philhower ก่อน จากนั้นติดตั้ง Unknow Robot 1.0.0 แล้วเลือก **Tools → Board → Unknow Robot → Space-RP** ดู[คู่มือการติดตั้ง](https://github.com/unknowrobot/Unknow-Robot-Core/blob/v1.0.0/README.md)
+จากนั้นติดตั้ง **Unknow Robot 1.0.0** แล้วเลือก **Tools → Board → Unknow Robot → Space-RP** เมื่อตั้ง URL ทั้งสองแล้ว Boards Manager จะติดตั้งเครื่องมือที่ใช้คอมไพล์ให้เอง หากต้องการให้เมนูพอร์ตตรวจหา UF2 Board ให้ติดตั้ง Arduino-Pico เพิ่ม รุ่นที่ทดสอบคือ 6.5.0 ดู[คู่มือการติดตั้ง](https://github.com/unknowrobot/Unknow-Robot-Core#readme)
 
 ## ไฟล์แนบ
 

@@ -12,9 +12,14 @@
    https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
    ```
 
-3. ใน Boards Manager ติดตั้ง **Raspberry Pi Pico/RP2040/RP2350** ของ Earle Philhower รุ่น **6.5.0** ก่อน เพื่อให้มีเครื่องมือคอมไพล์และระบบตรวจจับ UF2
-4. ติดตั้ง **Unknow Robot 1.0.0** แล้วเลือก **Tools → Board → Unknow Robot → Space-RP** ไลบรารี SpaceRP มาพร้อมบอร์ดแล้ว
-5. เปิด **File → Examples → SpaceRP → 1_ButtonAndLED** แล้วกด Verify เพื่อตรวจการติดตั้ง
+3. ใน Boards Manager ค้นหา **Unknow Robot** แล้วติดตั้งรุ่น **1.0.0** เลือก **Tools → Board → Unknow Robot → Space-RP** ไลบรารี SpaceRP มาพร้อมบอร์ดแล้ว
+4. เปิด **File → Examples → SpaceRP → 1_ButtonAndLED** แล้วกด Verify เพื่อตรวจการติดตั้ง
+
+**ต้องติดตั้ง Arduino-Pico 6.5.0 ด้วยหรือไม่**
+
+- **คอมไพล์และสร้าง UF2** ได้โดยติดตั้งเฉพาะ Unknow Robot เมื่อเพิ่ม URL ทั้งสองแล้ว แพ็กเกจนี้รวม Core สำหรับ Space-RP ไว้แล้ว Boards Manager ใช้ดัชนีของ Earle Philhower เพื่อหาและติดตั้งเครื่องมือ 6 รายการโดยอัตโนมัติ
+- **ตรวจหา UF2 Board ในเมนูพอร์ต** หากต้องการใช้ **Tools → Port → UF2 Board** แนะนำให้ติดตั้ง **Raspberry Pi Pico/RP2040/RP2350** ของ Earle Philhower เพิ่ม รุ่นที่ทดสอบคือ **6.5.0** ตัวตรวจหาไดรฟ์ UF2 อยู่ในแพ็กเกจนี้ อีกทางหนึ่งคือคัดลอกไฟล์ UF2 ลงไดรฟ์ของบอร์ดในโหมด BOOTSEL โดยตรง
+- **สร้างแพ็กเกจจากซอร์ส** สคริปต์ `package.py --install` สำหรับผู้พัฒนาตรวจว่ามี Arduino-Pico ติดตั้งอยู่ก่อน ขั้นตอนติดตั้งผ่าน Boards Manager ด้านบนไม่ต้องรันสคริปต์นี้
 
 รหัส `rp2040` ในชื่อแพ็กเกจใช้ร่วมกับ Arduino-Pico เพื่อความเข้ากันได้ของไลบรารี ดู [Arduino Platform Specification](https://docs.arduino.cc/arduino-cli/platform-specification/#notes-about-choosing-the-architecture-name) ค่าชิป `rp2350` และซีพียู `cortex-m33` อยู่ใน [boards.txt](platform/boards.txt)
 
