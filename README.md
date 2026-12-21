@@ -1,33 +1,32 @@
 # Unknow Robot Core
 
-## ติดตั้งผ่าน Boards Manager
+## ติดตั้ง Space-RP ผ่าน Boards Manager
 
-รุ่น 1.0.0 รองรับบอร์ด **Space-RP** ชิป RP2350A ดู [รายละเอียดรุ่น](https://github.com/unknowrobot/Unknow-Robot-Core/releases/tag/v1.0.0) และ [ส่วนประกอบภายนอก](THIRD_PARTY.md)
+**Unknow Robot 1.0.1** สำหรับบอร์ด Space-RP ชิป RP2350A ใช้ URL เดียวใน Arduino IDE 2 ทั้งตอนติดตั้งและอัปเดต
 
-1. เปิด Arduino IDE 2 แล้วไปที่ **Settings / Preferences → Additional Boards Manager URLs**
-2. เพิ่ม URL ทั้งสองรายการด้านล่าง แยกบรรทัดละหนึ่งรายการ ถ้ามี URL ของ Arduino-Pico อยู่แล้ว ให้เพิ่มเฉพาะบรรทัดแรก
+1. เปิด **Settings / Preferences → Additional Boards Manager URLs** แล้วเพิ่มบรรทัดนี้ เก็บ URL ของบอร์ดอื่นที่ใช้อยู่ได้ตามเดิม
 
    ```text
    https://github.com/unknowrobot/Unknow-Robot-Core/releases/latest/download/package_unknowrobot_index.json
-   https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
    ```
 
-3. ใน Boards Manager ค้นหา **Unknow Robot** แล้วติดตั้งรุ่น **1.0.0** เลือก **Tools → Board → Unknow Robot → Space-RP** ไลบรารี SpaceRP มาพร้อมบอร์ดแล้ว
-4. เปิด **File → Examples → SpaceRP → 1_ButtonAndLED** แล้วกด Verify เพื่อตรวจการติดตั้ง
+2. เปิด **Boards Manager** ค้นหา **Unknow Robot** แล้วกด **Install** หากใช้รุ่น 1.0.0 ให้กด **Update** เป็น **1.0.1**
+3. เลือก **Tools → Board → Unknow Robot → Space-RP**
+4. เปิด **File → Examples → SpaceRP → 1_ButtonAndLED** แล้วกด **Verify** เพื่อตรวจการติดตั้ง
 
-**ต้องติดตั้ง Arduino-Pico 6.5.0 ด้วยหรือไม่**
+**ไม่ต้องเพิ่ม URL ของ Arduino-Pico หรือติดตั้งแพ็กเกจบอร์ด Arduino-Pico แยก** ไลบรารี SpaceRP และตัวค้นหาพอร์ต UF2 มาพร้อมบอร์ดแล้ว ต้องใช้อินเทอร์เน็ตขณะติดตั้งเพื่อให้ Boards Manager ดาวน์โหลดเครื่องมือจากผู้พัฒนาต้นทาง บน Linux ต้องมี Python 3 ในระบบ
 
-- **คอมไพล์และสร้าง UF2** ได้โดยติดตั้งเฉพาะ Unknow Robot เมื่อเพิ่ม URL ทั้งสองแล้ว แพ็กเกจนี้รวม Core สำหรับ Space-RP ไว้แล้ว Boards Manager ใช้ดัชนีของ Earle Philhower เพื่อหาและติดตั้งเครื่องมือ 6 รายการโดยอัตโนมัติ
-- **ตรวจหา UF2 Board ในเมนูพอร์ต** หากต้องการใช้ **Tools → Port → UF2 Board** แนะนำให้ติดตั้ง **Raspberry Pi Pico/RP2040/RP2350** ของ Earle Philhower เพิ่ม รุ่นที่ทดสอบคือ **6.5.0** ตัวตรวจหาไดรฟ์ UF2 อยู่ในแพ็กเกจนี้ อีกทางหนึ่งคือคัดลอกไฟล์ UF2 ลงไดรฟ์ของบอร์ดในโหมด BOOTSEL โดยตรง
-- **สร้างแพ็กเกจจากซอร์ส** สคริปต์ `package.py --install` สำหรับผู้พัฒนาตรวจว่ามี Arduino-Pico ติดตั้งอยู่ก่อน ขั้นตอนติดตั้งผ่าน Boards Manager ด้านบนไม่ต้องรันสคริปต์นี้
+ถ้าใช้ Arduino-Pico กับบอร์ดอื่นอยู่ ให้เก็บแพ็กเกจและ URL นั้นไว้ได้ หากเคยติดตั้ง SpaceRP เป็นไลบรารีแยก ให้ตรวจสอบว่า IDE เลือกใช้รุ่นที่มากับบอร์ด
+
+ดู [รายละเอียดรุ่น 1.0.1](https://github.com/unknowrobot/Unknow-Robot-Core/releases/tag/v1.0.1) และ [ที่มาและเงื่อนไขของซอฟต์แวร์](THIRD_PARTY.md)
 
 รหัส `rp2040` ในชื่อแพ็กเกจใช้ร่วมกับ Arduino-Pico เพื่อความเข้ากันได้ของไลบรารี ดู [Arduino Platform Specification](https://docs.arduino.cc/arduino-cli/platform-specification/#notes-about-choosing-the-architecture-name) ค่าชิป `rp2350` และซีพียู `cortex-m33` อยู่ใน [boards.txt](platform/boards.txt)
 
 ## คู่มือ Space-RP
 
-แพ็กเกจ **Space-RP 1.0.0** สำหรับ Arduino IDE 2 รองรับชิป RP2350A และใช้ [Arduino-Pico 6.5.0](https://github.com/earlephilhower/arduino-pico/releases/tag/6.5.0) ของ Earle Philhower เป็นฐาน
+แพ็กเกจ **Space-RP 1.0.1** สำหรับ Arduino IDE 2 รองรับชิป RP2350A และใช้ [Arduino-Pico 6.5.0](https://github.com/earlephilhower/arduino-pico/releases/tag/6.5.0) ของ Earle Philhower เป็นฐาน
 
-**ก่อนใช้สเก็ตช์รุ่นเดิม** ให้หารค่ากำลังขับที่ส่งให้ `Motor1()`, `Motor2()` และ `Motor()` ด้วย 10 เพื่อรักษากำลังเดิม เช่น เปลี่ยนจาก 200 เป็น 20 สำหรับกำลังขับ 20% ในรุ่นนี้ค่าเกิน 100 จะถูกจำกัดที่กำลังเต็ม 100% ส่วน `Move()` ใช้เปอร์เซ็นต์เหมือนเดิม
+**เฉพาะสเก็ตช์เก่าที่ใช้ช่วง −1000 ถึง 1000** ให้หารค่ากำลังขับที่ส่งให้ `Motor1()`, `Motor2()` และ `Motor()` ด้วย 10 เพื่อรักษากำลังเดิม เช่น เปลี่ยนจาก 200 เป็น 20 สำหรับกำลังขับ 20% ในรุ่นนี้ค่าเกิน 100 จะถูกจำกัดที่กำลังเต็ม 100% ส่วน `Move()` ใช้เปอร์เซ็นต์เหมือนเดิม
 
 ## เปิดตัวอย่างใน Arduino IDE
 
@@ -147,7 +146,7 @@ void loop() {
 
 **ต้องใช้ไฟเลี้ยงบอร์ดแยก** ใช้แหล่งจ่ายเดิมที่ตรงกับบอร์ดและสาย USB-C ที่ส่งข้อมูลได้
 
-1. ต่อสาย USB กับคอมพิวเตอร์ กด **BOOTSEL** ค้างไว้ เปิดไฟเลี้ยงบอร์ดแล้วปล่อยปุ่ม หากเปิดไฟอยู่แล้ว ให้กด **BOOTSEL** ค้าง กดแล้วปล่อย **RUN/Reset** จากนั้นปล่อย **BOOTSEL**
+1. ต่อบอร์ดในโหมด BOOTSEL เพียงตัวเดียวต่อครั้ง ต่อสาย USB กับคอมพิวเตอร์ กด **BOOTSEL** ค้างไว้ เปิดไฟเลี้ยงบอร์ดแล้วปล่อยปุ่ม หากเปิดไฟอยู่แล้ว ให้กด **BOOTSEL** ค้าง กดแล้วปล่อย **RUN/Reset** จากนั้นปล่อย **BOOTSEL**
 2. เปิดตัวอย่าง **1_ButtonAndLED** แล้วเลือก **Tools → Port → UF2 Board** และกด **Upload** หากไม่มีตัวเลือกนี้ ให้เลือก **Sketch → Export Compiled Binary** แล้วคัดลอกไฟล์ `.uf2` ที่ได้ลงไดรฟ์ของบอร์ด
 3. หลังไฟทั้งสองดวงกะพริบพร้อมกัน 5 ครั้ง ไฟซ้าย (LED1) และไฟขวา (LED2) จะติดทีละดวง ดวงละ 0.5 วินาที จากนั้นกด OK เพื่อเปิดไฟซ้าย กด MODE เพื่อเปิดไฟขวา ปล่อยปุ่มแล้วไฟดับ
 4. เลือกพอร์ต Serial ที่เพิ่งปรากฏ เปิด Serial Monitor ที่ 115200 จะเห็น `Unknow Robot | Space-RP | OK=0 MODE=0` ค่าของปุ่มที่กดจะเป็น 1
@@ -183,30 +182,14 @@ void loop() {
 
 ## สำหรับผู้พัฒนาที่ต้องการสร้างแพ็กเกจจากซอร์ส
 
-ใช้ [URL ต้นแบบของ Arduino-Pico](https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json) ใน Additional Boards Manager URLs และติดตั้ง **Raspberry Pi Pico/RP2040/RP2350** ของ Earle Philhower เวอร์ชัน 6.5.0 ก่อน ทดสอบกับ Arduino CLI 1.5.1 ให้เก็บแพ็กเกจนี้ไว้เพื่อใช้เครื่องมือคอมไพล์และระบบตรวจจับ UF2 ร่วมกัน ดู [วิธีติดตั้ง Arduino-Pico](https://arduino-pico.readthedocs.io/en/latest/install.html)
+ขั้นตอนนี้ใช้เฉพาะการสร้างแพ็กเกจใหม่ ผู้ใช้ทั่วไปติดตั้งผ่าน Boards Manager ตามขั้นตอนด้านบนได้เลย
 
-สคริปต์สร้างแพ็กเกจใช้สำเนา Core และไลบรารีจาก ZIP ต้นฉบับโดยตัดตัวอย่างของ Pico ออกเฉพาะในสำเนา หากแคชต้นฉบับถูกล้าง ให้ระบุตำแหน่งของ [rp2040-6.5.0.zip](https://github.com/earlephilhower/arduino-pico/releases/download/6.5.0/rp2040-6.5.0.zip) ด้วย `--pico-archive /path/to/rp2040-6.5.0.zip` สคริปต์ตรวจ SHA-256 ก่อนใช้งาน
-
-จากโฟลเดอร์ที่มีไฟล์นี้ รันคำสั่งต่อไปนี้ด้วย Python 3
+ดาวน์โหลด [Arduino-Pico 6.5.0 และไลบรารี 5 รายการ](THIRD_PARTY.md) พร้อม [ดัชนีเครื่องมือรุ่น 1.0.1](https://github.com/unknowrobot/Unknow-Robot-Core/releases/download/v1.0.1/package_unknowrobot_index.json) เก็บ ZIP ของไลบรารีไว้ในโฟลเดอร์เดียวกัน สคริปต์ตรวจ SHA-256 ของไฟล์ต้นฉบับและข้อมูลเครื่องมือก่อนสร้าง ZIP และดัชนีใน `dist/`
 
 ```sh
-python3 package.py --install
+python3 package.py --pico-archive /path/to/rp2040-6.5.0.zip --pico-index /path/to/package_unknowrobot_index.json --library-cache /path/to/libraries --base-url "https://github.com/unknowrobot/Unknow-Robot-Core/releases/download/v1.0.1"
 ```
 
-สคริปต์ใช้ Arduino CLI ที่มากับ Arduino IDE บน macOS หรือ `arduino-cli` ใน PATH โดยอ่านโปรไฟล์ `~/.arduinoIDE/arduino-cli.yaml` ระบุโปรไฟล์อื่นด้วย `--config` ได้ ระบบจะเพิ่มดัชนีท้องถิ่นในโฟลเดอร์ข้อมูล Arduino ที่ `UnknowRobot/package_unknowrobot_index.json` และวาง ZIP ในแคชก่อนติดตั้ง CLI 1.5.1 อ่านดัชนีแบบ `file://` ได้ แต่ดาวน์โหลด ZIP จาก URL แบบนี้เองไม่ได้ หากล้างแคชแล้วต้องการติดตั้งอีกครั้ง ให้ใช้สคริปต์นี้
+ใช้ `--install` แทน `--base-url` และระบุ `--config` ของโปรไฟล์ทดสอบแยกเมื่อต้องการทดลองในเครื่อง ชื่อบอร์ดสำหรับ Arduino CLI คือ `unknowrobot:rp2040:space_rp` สคริปต์ไม่อัปโหลดสเก็ตช์ลงบอร์ด
 
-ชื่อเป้าหมายสำหรับ CLI คือ `unknowrobot:rp2040:space_rp` คำว่า `rp2040` ในชื่อนี้เป็นรหัสสถาปัตยกรรมของ Arduino-Pico ส่วนชิปเป้าหมายคือ RP2350A โหมด Arm Cortex-M33 ไฟล์ UF2 ใช้ family `rp2350-arm-s`
-
-แพ็กเกจนี้รวม Ethernet 2.0.2, Firmata 2.5.9, LiquidCrystal 1.0.7, Stepper 1.1.3 และ TFT 1.0.6 โดยเว้นตัวอย่างไว้เฉพาะในสำเนาของ Space-RP ตัวอย่างของบอร์ดอื่นยังอยู่ครบ สคริปต์อ่าน ZIP ต้นฉบับของทั้งห้ารุ่นใน `Arduino15/staging/libraries` และตรวจ SHA-256 ก่อนสร้างแพ็กเกจ หากเก็บไว้ที่อื่นให้ระบุโฟลเดอร์ด้วย `--library-cache`
-
-### สร้างไฟล์สำหรับ Release
-
-ดาวน์โหลด ZIP ทั้งห้าและ Arduino-Pico จาก [รายการส่วนประกอบ](THIRD_PARTY.md) ก่อนสร้างแพ็กเกจ ระบุโฟลเดอร์ ZIP ด้วย `--library-cache` และไฟล์ Core ด้วย `--pico-archive` เมื่อไม่ได้ใช้แคชของ Arduino IDE บน macOS
-
-```sh
-python3 package.py --pico-archive /path/to/rp2040-6.5.0.zip --library-cache /path/to/libraries --base-url "https://github.com/unknowrobot/Unknow-Robot-Core/releases/download/v1.0.0"
-```
-
-ตรวจรุ่นและ checksum ของ ZIP ใน JSON แล้วแนบไฟล์ทั้งสองจาก dist กับ Release ของแท็กเดียวกัน เก็บชื่อ `package_unknowrobot_index.json` สำหรับ URL ถาวร ดู [ข้อกำหนดของ Arduino](https://docs.arduino.cc/arduino-cli/package_index_json-specification/) และ [วิธีเชื่อมไปยัง Release ล่าสุด](https://docs.github.com/en/repositories/releasing-projects-on-github/linking-to-releases)
-
-ก่อนออกรุ่นใหม่ให้แก้ platform/platform.txt และ platform/libraries/SpaceRP/library.properties ให้ตรงกัน อัปเดตรายการบอร์ดใน package.py เมื่อเพิ่มบอร์ด และใช้แท็กใหม่กับ ZIP ของรุ่นนั้น
+เมื่อออกรุ่นใหม่ ให้แก้รุ่นใน `platform/platform.txt` และ `platform/libraries/SpaceRP/library.properties` ให้ตรงกัน สร้าง ZIP กับดัชนีสำหรับแท็กใหม่ ตรวจค่า SHA-256 แล้วแนบไฟล์ทั้งคู่กับ Release ชื่อไฟล์ดัชนีต้องเป็น `package_unknowrobot_index.json` เพื่อให้ URL เดิมยังใช้ได้

@@ -1,7 +1,9 @@
+# Unknow Robot modified the Arduino-Pico 6.5.0 platform on 2026-12-22.
+# Space-RP uses its own tool dependencies, serial monitor and UF2 discovery ID.
+# The original LGPL-2.1-or-later notices and recipes follow in the built archive.
 name=Unknow Robot
-version=1.0.0
+version=1.0.1
 
-# package.py appends Arduino-Pico's build and upload recipes.
-# The installed Pico platform already provides UF2 device discovery.
 pluggable_discovery.required.0=builtin:serial-discovery
+pluggable_discovery.space_rp.pattern="{runtime.tools.pqt-python3.path}/python3" -I "{runtime.platform.path}/tools/pluggable_discovery.py"
 pluggable_monitor.required.serial=builtin:serial-monitor

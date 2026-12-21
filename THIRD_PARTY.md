@@ -1,14 +1,24 @@
-# Third-party components · Unknow Robot 1.0.0
+# Third-party components · Unknow Robot Core 1.0.1
 
-The Space-RP board archive is built from the inputs below. It retains the bundled license and attribution files from those components. Each reference to a path inside the archive is relative to `unknowrobot-rp2040-1.0.0/`. The top-level LICENSE and README.md in that archive come from Arduino-Pico. Refer to each component’s own terms.
+Space-RP is an independent board package for the Raspberry Pi RP2350A. It includes third-party software under its respective licenses. No endorsement by the upstream projects is implied. Paths below are relative to the top of the board ZIP.
 
 ## Arduino-Pico 6.5.0
 
-[Earle F. Philhower, III and contributors](https://github.com/earlephilhower/arduino-pico/releases/tag/6.5.0) · [upstream archive](https://github.com/earlephilhower/arduino-pico/releases/download/6.5.0/rp2040-6.5.0.zip)
+[Earle F. Philhower, III and contributors](https://github.com/earlephilhower/arduino-pico/releases/tag/6.5.0) · [Original release archive](https://github.com/earlephilhower/arduino-pico/releases/download/6.5.0/rp2040-6.5.0.zip) · [Space-RP packaging source](https://github.com/unknowrobot/Unknow-Robot-Core/tree/v1.0.1)
 
-See LICENSE, README.md, cores/rp2040/main.cpp and platform.txt. The Space-RP package supplies board definitions and a variant, adapts the build recipes, and omits upstream examples, unrelated variants, selected test data and unused binaries. See package.py for the full list of packaging changes and input checksums.
+The Arduino-Pico core and our modifications to its LGPL-covered files are distributed under the GNU Lesser General Public License version 2.1 or later, without warranty. The full license is included in LICENSE. Original copyright notices and the upstream README.md are retained in the board archive. Other files retain their respective terms.
 
-Additional notices are included in ArduinoCore-API/LICENSE, pico-sdk/LICENSE.TXT and FreeRTOS-Kernel/LICENSE.md. The bundled SDK also contains components with separate terms, including pico-sdk/lib/btstack/LICENSE, pico-sdk/src/rp2_common/pico_btstack/LICENSE.RP, pico-sdk/lib/cyw43-driver/LICENSE and pico-sdk/lib/cyw43-driver/LICENSE.RP. Review the applicable terms for the intended board and distribution before publication.
+Unknow Robot made the following changes on 2026-12-22.
+
+- Adapted boards.txt and platform.txt for Space-RP, including board menus, local tool selection and a dedicated UF2 discovery ID. Supplied a Space-RP pin variant and the SpaceRP library.
+- Removed the unused BTstack include and forwarding wrapper from cores/rp2040/lwip_wrap.cpp. Omitted BlueKitchen BTstack, the Bluetooth-enabled lwIP archive, Bluetooth-specific libraries, unrelated firmware, other board definitions, examples and selected test data. Space-RP does not provide the Pico W Bluetooth stack.
+- Bundled the core source and build inputs. See cores/rp2040, ota/ota.c, ota/make-ota.sh, pico-sdk, tools/libpico, tools/libbearssl and the packaging script in tools/space_rp. Use the tagged repository for the original directory layout and build instructions.
+
+See ArduinoCore-API/LICENSE, FreeRTOS-Kernel/LICENSE.md, pico-sdk/LICENSE.TXT and the individual library notices. For CYW43 components, retain pico-sdk/lib/cyw43-driver/LICENSE and LICENSE.RP. This package targets Raspberry Pi silicon only. Each component's own license applies.
+
+## Build tools downloaded by Boards Manager
+
+The [Arduino-Pico catalog](https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json) supplies version, host, URL, size and SHA-256 data. Boards Manager fetches the original archives directly from [pico-quick-toolchain](https://github.com/earlephilhower/pico-quick-toolchain/releases). We list the Arm compiler, LittleFS utility, OpenOCD, picotool, pioasm and Python under our package ID for independent installation. The board ZIP does not contain those tool archives. See the original project and each distribution for its source and license terms.
 
 ## Arduino libraries
 

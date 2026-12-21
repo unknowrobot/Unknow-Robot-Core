@@ -1,3 +1,4 @@
+# Adapted by Unknow Robot on 2026-12-22 for Space-RP. Arduino-Pico by Earle F. Philhower, III and contributors (LGPL-2.1-or-later).
 # Space-RP, based on the Arduino-Pico 6.5.0 Pico 2 build configuration.
 # The architecture ID rp2040 is shared by both chip families.
 menu.flash=Flash Size
