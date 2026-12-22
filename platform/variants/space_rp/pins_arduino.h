@@ -3,8 +3,8 @@
 // Space-RP GPIO numbers.
 #define PICO_RP2350A 1
 
-#define SPACE_RP_LED_LEFT     17u  // LED1, active high
-#define SPACE_RP_LED_RIGHT    18u  // LED2, active high
+#define SPACE_RP_LED_LEFT     18u  // LED1, active high
+#define SPACE_RP_LED_RIGHT    17u  // LED2, active high
 #define PIN_LED               SPACE_RP_LED_LEFT
 #define SPACE_RP_BUTTON_OK     7u  // OK, active low
 #define SPACE_RP_BUTTON_MODE   6u  // MODE, active low

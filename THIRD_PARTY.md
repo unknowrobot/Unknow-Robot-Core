@@ -1,10 +1,10 @@
-# Third-party components · Unknow Robot Core 1.0.1
+# Third-party components · Unknow Robot Core 1.0.2
 
 Space-RP is an independent board package for the Raspberry Pi RP2350A. It includes third-party software under its respective licenses. No endorsement by the upstream projects is implied. Paths below are relative to the top of the board ZIP.
 
 ## Arduino-Pico 6.5.0
 
-[Earle F. Philhower, III and contributors](https://github.com/earlephilhower/arduino-pico/releases/tag/6.5.0) · [Original release archive](https://github.com/earlephilhower/arduino-pico/releases/download/6.5.0/rp2040-6.5.0.zip) · [Space-RP packaging source](https://github.com/unknowrobot/Unknow-Robot-Core/tree/v1.0.1)
+[Earle F. Philhower, III and contributors](https://github.com/earlephilhower/arduino-pico/releases/tag/6.5.0) · [Original release archive](https://github.com/earlephilhower/arduino-pico/releases/download/6.5.0/rp2040-6.5.0.zip) · [Space-RP packaging source](https://github.com/unknowrobot/Unknow-Robot-Core/tree/v1.0.2)
 
 The Arduino-Pico core and our modifications to its LGPL-covered files are distributed under the GNU Lesser General Public License version 2.1 or later, without warranty. The full license is included in LICENSE. Original copyright notices and the upstream README.md are retained in the board archive. Other files retain their respective terms.
 
