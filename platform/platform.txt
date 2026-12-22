@@ -2,7 +2,7 @@
 # Space-RP uses its own tool dependencies, serial monitor and UF2 discovery ID.
 # The original LGPL-2.1-or-later notices and recipes follow in the built archive.
 name=Unknow Robot
-version=1.0.2
+version=1.0.0
 
 pluggable_discovery.required.0=builtin:serial-discovery
 pluggable_discovery.space_rp.pattern="{runtime.tools.pqt-python3.path}/python3" -I "{runtime.platform.path}/tools/pluggable_discovery.py"

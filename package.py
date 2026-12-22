@@ -163,7 +163,8 @@ def package(dest, pico_zip, pico_index, base_url=None, library_cache=None):
     if not pico_zip.is_file() or hashlib.sha256(pico_zip.read_bytes()).hexdigest() != PICO_SHA256:
         raise SystemExit(f"Expected official Arduino-Pico 6.5.0 ZIP at {pico_zip}. Use --pico-archive.")
     dest.mkdir(parents=True, exist_ok=True)
-    name = f"unknowrobot-rp2040-{VERSION}"
+    # Keep the archive name distinct from the early build cached by Arduino IDE.
+    name = f"unknowrobot-space-rp-{VERSION}"
     archive = dest / (name + ".zip")
     make_zip(SOURCE, archive, name, pico_zip, library_cache)
     url = base_url.rstrip("/") + "/" + archive.name if base_url else archive.as_uri()
